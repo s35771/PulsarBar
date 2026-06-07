@@ -1,0 +1,303 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+
+  --color-ink: #120610; /* deep plum berry base */
+  --color-ink-2: #1a0a17;
+  --color-surface: #23101f;
+  --color-surface-2: #2d1528;
+  --color-line: #3c1f36;
+
+  /* Raspberry cheesecake palette */
+  --color-volt: #f5c87b; /* golden biscuit accent / CTA */
+  --color-volt-dim: #d6a857;
+  --color-cyan: #ff3d7f; /* raspberry (primary) */
+  --color-blue-bright: #ff79a9; /* bright raspberry pink */
+  --color-fuchsia: #ff5d6c; /* berry red (for negatives) */
+  --color-orange: #ff8a5c;
+
+  --color-fog: #e0cdd7;
+  --color-fog-dim: #a08c98;
+  --color-white-ish: #fdf4f1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink font-sans text-fog antialiased;
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(ellipse 60% 45% at 12% 0%, rgba(255, 61, 127, 0.2), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 92% 8%, rgba(255, 121, 169, 0.14), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 70% 100%, rgba(245, 200, 123, 0.12), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: var(--color-ink);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .text-energy {
+    background: linear-gradient(100deg, var(--color-cyan) 0%, var(--color-blue-bright) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-energy-shimmer {
+    background: linear-gradient(
+      100deg,
+      var(--color-cyan) 0%,
+      var(--color-blue-bright) 35%,
+      #ffffff 50%,
+      var(--color-cyan) 65%,
+      var(--color-blue-bright) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -220% 0;
+    }
+  }
+
+  .text-heat {
+    background: linear-gradient(100deg, var(--color-cyan) 0%, var(--color-volt) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-energy {
+    background: linear-gradient(120deg, var(--color-cyan) 0%, var(--color-blue-bright) 100%);
+  }
+
+  .bg-charge {
+    background: linear-gradient(115deg, var(--color-cyan) 0%, var(--color-volt) 110%);
+  }
+
+  .card {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+  }
+
+  .card-hover {
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 61, 127, 0.55);
+    box-shadow: 0 24px 60px -28px rgba(255, 61, 127, 0.5);
+  }
+
+  .volt-glow {
+    box-shadow:
+      0 0 0 1px rgba(255, 61, 127, 0.35),
+      0 0 70px -10px rgba(255, 61, 127, 0.6);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .marquee-track {
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-track-rev {
+    animation: marquee-rev 24s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-rev {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  /* diagonal high-energy band */
+  .skew-band {
+    transform: skewY(-3deg);
+  }
+  .skew-reset {
+    transform: skewY(3deg);
+  }
+
+  /* speed streaks behind hero product */
+  .streak {
+    position: absolute;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    animation: streak-move 2.6s linear infinite;
+    opacity: 0;
+  }
+  @keyframes streak-move {
+    0% {
+      transform: translateX(60%) scaleX(0.6);
+      opacity: 0;
+    }
+    40% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateX(-160%) scaleX(1.3);
+      opacity: 0;
+    }
+  }
+
+  /* expanding pulsar rings */
+  .pulse-ring {
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 61, 127, 0.5);
+    animation: pulse-out 3.6s ease-out infinite;
+  }
+  @keyframes pulse-out {
+    0% {
+      transform: scale(0.35);
+      opacity: 0.9;
+    }
+    80% {
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0) rotate(6deg);
+    }
+    50% {
+      transform: translateY(-18px) rotate(6deg);
+    }
+  }
+  .animate-float {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .animate-spin-slow {
+    animation: spin-slow 26s linear infinite;
+  }
+
+  /* animated aurora background */
+  .aurora-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(110px);
+    will-change: transform;
+  }
+  .aurora-1 {
+    width: 46vw;
+    height: 46vw;
+    background: rgba(255, 61, 127, 0.22);
+    top: -8%;
+    left: -6%;
+    animation: drift-1 22s ease-in-out infinite;
+  }
+  .aurora-2 {
+    width: 42vw;
+    height: 42vw;
+    background: rgba(255, 121, 169, 0.16);
+    top: 12%;
+    right: -10%;
+    animation: drift-2 26s ease-in-out infinite;
+  }
+  .aurora-3 {
+    width: 50vw;
+    height: 50vw;
+    background: rgba(245, 200, 123, 0.14);
+    bottom: -16%;
+    left: 28%;
+    animation: drift-3 30s ease-in-out infinite;
+  }
+  @keyframes drift-1 {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(14vw, 10vh) scale(1.15);
+    }
+  }
+  @keyframes drift-2 {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1.1);
+    }
+    50% {
+      transform: translate(-12vw, 14vh) scale(0.95);
+    }
+  }
+  @keyframes drift-3 {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(-10vw, -12vh) scale(1.2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .marquee-track-rev,
+    .pulse-ring,
+    .animate-float,
+    .animate-spin-slow,
+    .text-energy-shimmer,
+    .aurora-blob,
+    .streak {
+      animation: none;
+    }
+  }
+}
