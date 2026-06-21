@@ -1,25 +1,17 @@
 import { Reveal } from './Reveal'
 
-const badges = [
-  'Creapure® creatine',
-  'Collagen + protein',
-  '8 vitamins & minerals',
-  'No sugar syrup or palm fat',
-]
+const badges = ['20 g protein', '2 g Creapure® creatine', '16 g fiber', '8 vitamins & minerals']
 
 const transparentList = [
-  'Milk protein isolate',
-  'Cocoa butter',
-  'Cream cheese powder',
-  'Erythritol',
-  'Oat flour',
-  'Oat fiber',
-  'Inulin (prebiotic fiber)',
-  'Raspberries (real & freeze-dried)',
-  'Collagen peptides',
-  'Creapure® creatine monohydrate',
-  'Vitamin & mineral complex',
-  'Vanillin',
+  { name: 'Milk protein isolate (MPI)', amount: '20 g' },
+  { name: 'Inulin fiber', amount: '8 g' },
+  { name: 'Oat fiber', amount: '8 g' },
+  { name: 'Raspberry powder', amount: '4 g' },
+  { name: 'Cream cheese powder', amount: '3 g' },
+  { name: 'Creatine monohydrate (Creapure®)', amount: '2 g' },
+  { name: 'Collagen', amount: '2 g' },
+  { name: 'Natural flavors & sweeteners', amount: '2 g' },
+  { name: 'Vitamins & minerals blend', amount: '1 g' },
 ]
 
 export function CleanLabel() {
@@ -33,8 +25,8 @@ export function CleanLabel() {
             Nothing to hide. <span className="text-energy">Read it all.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-fog-dim">
-            No mystery blends. No sugar alcohols. A transparent list you can explain to yourself in
-            ten seconds flat.
+            No mystery blends, no hidden junk. Every gram of our 50 g, 190-calorie bar, laid out — so
+            you know exactly what fuels you.
           </p>
         </Reveal>
 
@@ -51,25 +43,32 @@ export function CleanLabel() {
 
         <Reveal className="mx-auto mt-12 max-w-2xl" delay={0.1}>
           <div className="card overflow-hidden p-8 md:p-10">
-            <p className="text-center text-xs font-bold tracking-[0.3em] text-fog-dim uppercase">
-              Full ingredient list
-            </p>
-            <ul className="mt-8 grid gap-x-10 sm:grid-cols-2">
-              {transparentList.map((item, i) => (
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold tracking-[0.3em] text-fog-dim uppercase">
+                Composition
+              </p>
+              <p className="text-xs font-bold tracking-[0.3em] text-fog-dim uppercase">Per bar</p>
+            </div>
+            <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
+              {transparentList.map((item) => (
                 <li
-                  key={item}
+                  key={item.name}
                   className="flex items-center justify-between border-b border-line py-4 text-sm"
                 >
-                  <span className="text-white-ish">{item}</span>
-                  <span className="font-display text-xs text-volt/60">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                  <span className="text-white-ish">{item.name}</span>
+                  <span className="font-display text-sm text-volt">{item.amount}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-center text-xs text-fog-dim">
-              50 g bar · Protein, Creapure® creatine, collagen, vitamins & fiber · Sweetened with
-              erythritol
+            <div className="mt-6 flex items-center justify-between border-t border-volt/30 pt-5">
+              <span className="font-display text-sm tracking-wide text-white-ish uppercase">
+                Total
+              </span>
+              <span className="font-display text-base text-energy">50 g</span>
+            </div>
+            <p className="mt-6 text-center text-xs leading-relaxed text-fog-dim">
+              Vitamins &amp; minerals blend: Vitamin C 75&nbsp;mg, E 15&nbsp;mg, B6 2&nbsp;mg, D3
+              20&nbsp;µg, B12 3&nbsp;µg, plus elemental potassium, magnesium &amp; sodium.
             </p>
           </div>
         </Reveal>

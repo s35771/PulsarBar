@@ -5,6 +5,7 @@ import { CleanLabel } from './components/CleanLabel'
 import { ClarityBlend } from './components/ClarityBlend'
 import { LifestyleCarousel } from './components/LifestyleCarousel'
 import { EcoBanner } from './components/EcoBanner'
+import { Bundle } from './components/Bundle'
 import { EnergyBand } from './components/EnergyBand'
 import { Footer } from './components/Footer'
 
@@ -26,6 +27,7 @@ function App() {
         <EnergyBand variant="energy" reverse />
         <LifestyleCarousel />
         <EcoBanner />
+        <Bundle />
       </main>
       <Footer />
     </>

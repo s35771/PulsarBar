@@ -2,16 +2,17 @@ import { motion } from 'motion/react'
 import { CountUp } from './CountUp'
 
 const ticker = [
-  'Creapure® creatine',
-  'Collagen',
-  'Milk protein isolate',
+  '190 calories',
+  '20g protein',
+  '2g Creapure® creatine',
+  '2g collagen',
+  '16g fiber',
   '8 vitamins & minerals',
-  'Real raspberries',
+  'Milk protein isolate',
+  'Raspberry cheesecake',
   'Fuel your defiance',
   '50g bar',
-  'Source of fiber',
-  'No sugar syrup',
-  'Raspberry cheesecake',
+  'Electrolytes',
 ]
 
 export function Hero() {
@@ -61,7 +62,6 @@ export function Hero() {
             className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
           >
             <a
-              id="buy"
               href="#buy"
               className="group inline-flex items-center gap-2 rounded-full bg-volt px-9 py-4 text-sm font-bold tracking-wide text-ink transition hover:bg-cyan"
             >
@@ -80,11 +80,12 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-10 flex gap-8"
+            className="mt-10 flex flex-wrap gap-x-8 gap-y-4"
           >
             {[
-              { value: 50, suffix: 'g', v: 'Per bar' },
-              { value: 5, suffix: '', v: 'Performance actives' },
+              { value: 190, suffix: '', v: 'Calories' },
+              { value: 20, suffix: 'g', v: 'Protein' },
+              { value: 2, suffix: 'g', v: 'Creatine' },
               { value: 8, suffix: '', v: 'Vitamins & minerals' },
             ].map((s) => (
               <div key={s.v}>

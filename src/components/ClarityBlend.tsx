@@ -2,36 +2,36 @@ import { Reveal } from './Reveal'
 import { CountUp } from './CountUp'
 
 const macros = [
-  { value: 50, suffix: 'g', decimals: 0, label: 'Per bar' },
-  { value: 8, suffix: '', decimals: 0, label: 'Vitamins & minerals' },
-  { value: 9.99, suffix: ' zł', decimals: 2, label: 'Price' },
+  { value: 20, suffix: 'g', decimals: 0, label: 'Protein' },
+  { value: 2, suffix: 'g', decimals: 0, label: 'Creatine' },
+  { value: 16, suffix: 'g', decimals: 0, label: 'Fiber' },
 ]
 
 const clarityIngredients = [
   {
-    name: 'Creapure® Creatine',
-    description:
-      'Premium German creatine monohydrate for strength, power and high-intensity performance.',
-    glyph: '◆',
-  },
-  {
     name: 'Milk Protein Isolate',
     description:
-      'Over 90% protein, blending casein & whey for fast and sustained muscle recovery.',
+      '20 g of premium dairy protein (over 90%), blending casein & whey for fast and sustained recovery.',
     glyph: '✦',
+  },
+  {
+    name: 'Creapure® Creatine',
+    description:
+      'A 2 g daily dose of premium German creatine monohydrate for strength, power and performance.',
+    glyph: '◆',
   },
   {
     name: 'Collagen + Vitamins',
     description:
-      'Collagen plus B6, B12, C, D3, E, magnesium, potassium & sodium for recovery and daily performance.',
+      '2 g collagen plus a blend of 8 vitamins & minerals — C, E, B6, D3, B12, magnesium, potassium & sodium.',
     glyph: '◐',
   },
 ]
 
 const baseIngredients = [
-  { name: 'Cream cheese powder', role: 'Real, tangy cheesecake flavor' },
-  { name: 'Oat flour & oat fiber', role: 'Biscuit-crust texture & fiber' },
-  { name: 'Inulin (prebiotic fiber)', role: 'Smooth filling & gut health' },
+  { name: 'Raspberry powder', role: '4 g · real fruit flavor & color' },
+  { name: 'Cream cheese powder', role: '3 g · tangy cheesecake taste' },
+  { name: 'Oat & inulin fiber', role: '16 g · texture & gut health' },
 ]
 
 export function ClarityBlend() {

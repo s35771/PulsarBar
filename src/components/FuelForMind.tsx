@@ -47,7 +47,7 @@ export function FuelForMind() {
                 The Pulsar Bar
               </span>
               <ul className="mt-7 space-y-4">
-                {['Premium milk protein isolate', 'Creapure® creatine + collagen', 'Vitamins, minerals & fiber', 'A reward that actually performs'].map(
+                {['20 g premium milk protein isolate', '2 g Creapure® creatine + 2 g collagen', '8 vitamins, minerals & 16 g fiber', 'A reward that actually performs'].map(
                   (t) => (
                     <li key={t} className="flex items-center gap-3 text-white-ish">
                       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-volt text-xs font-bold text-ink">

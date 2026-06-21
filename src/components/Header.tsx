@@ -5,6 +5,7 @@ const navLinks = [
   { href: '#blend', label: 'Formula' },
   { href: '#ingredients', label: 'Ingredients' },
   { href: '#life', label: 'When to eat' },
+  { href: '#buy', label: 'Bundles' },
 ]
 
 export function Header() {
